@@ -157,14 +157,14 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @forelse ($pinjamans as $index => $pinjaman)
+                       @forelse ($data as $index => $pinjaman)
                             @php
                                 $tagihan = $pinjaman->angsurans->sum('total_tagihan');
                                 $dibayar = $pinjaman->angsurans->sum('total_dibayar');
                             @endphp
 
                             <tr>
-                                <td>{{ $pinjamans->firstItem() + $index }}</td>
+                               <td>{{ $data->firstItem() + $index }}</td>
                                 <td>{{ $pinjaman->anggota->nama }}</td>
                                 <td>
                                     {{ $pinjaman->disbursed_at?->format('d-m-Y') }}
@@ -206,9 +206,10 @@
                         @endforelse
                     </tbody>
                 </table>
+                {{ $data->links() }}
             </div>
 
-            {{ $pinjamans->links() }}
+           
         </div>
     </div>
 

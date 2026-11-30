@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AnggotaController;
 use App\Http\Controllers\SimpananController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\TransaksiController;
 use App\Http\Controllers\PinjamanController;
@@ -18,6 +19,9 @@ Route::get('/', function () {
 
 
 Route::middleware(['auth'])->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->name('dashboard');
+
     Route::get('/angsuran', [AngsuranController::class, 'index'])
         ->name('angsuran.index');
 
@@ -26,6 +30,13 @@ Route::middleware(['auth'])->group(function () {
 
     Route::post('/angsuran/{angsuran}/bayar', [AngsuranController::class, 'pay'])
         ->name('angsuran.pay');
+});
+
+Route::middleware(['role:admin,pengurus'])->group(function () {
+ Route::resource('anggota', AnggotaController::class);
+ Route::resource('simpanan', SimpananController::class);
+ Route::resource('pinjaman', PinjamanController::class);
+ Route::resource('angsuran', AngsuranController::class);
 });
 
 Route::get('/transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
@@ -90,6 +101,23 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/laporan/kwitansi/{pembayaran}', [LaporanController::class, 'kwitansi'])
         ->name('laporan.kwitansi');
 });
+
+// Laporan
+Route::prefix('laporan')
+    ->name('laporan.')
+    ->controller(LaporanController::class)
+    ->group(function () {
+        Route::get('/pinjaman', 'pinjaman')->name('pinjaman');
+        Route::get('/simpanan', 'simpanan')->name('simpanan');
+        Route::get('/angsuran', 'angsuran')->name('angsuran');
+
+        Route::get('/pinjaman/pdf', 'pinjamanPdf')->name('pinjaman.pdf');
+        Route::get('/simpanan/pdf', 'simpananPdf')->name('simpanan.pdf');
+        Route::get('/angsuran/pdf', 'angsuranPdf')->name('angsuran.pdf');
+
+        Route::get('/pinjaman/excel', 'pinjamanExcel')->name('pinjaman.excel');
+        Route::get('/simpanan/excel', 'simpananExcel')->name('simpanan.excel');
+    });
 
 Route::middleware('role:admin')->group(function () {
     Route::resource('users', UserController::class);

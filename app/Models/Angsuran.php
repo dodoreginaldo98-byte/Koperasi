@@ -20,6 +20,11 @@ class Angsuran extends Model
         'paid_at',
     ];
 
+   protected $casts = [
+    'jatuh_tempo' => 'date',
+    'paid_at' => 'datetime',
+];
+
     protected function casts(): array
     {
         return [

@@ -38,4 +38,17 @@ class User extends Authenticatable
  {
  return $this->role === 'admin';
  }
+public function isPengurus(): bool
+{
+ return $this->role === 'pengurus';
+}
+public function isUser(): bool
+{
+ return $this->role === 'user';
+}
+public function hasAnyRole(array $roles): bool
+{
+ return in_array($this->role, $roles);
+}
+
 }
