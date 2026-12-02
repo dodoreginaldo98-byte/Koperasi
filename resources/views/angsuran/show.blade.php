@@ -1,4 +1,4 @@
-@extends('layouts.app)
+@extends('layouts.app')
 
 @section('title', 'Detail Angsuran')
 
@@ -187,16 +187,16 @@
                                             <td>
                                                 {{ $pembayaran->keterangan ?? '-' }}
                                             </td>
+                                            <td>
+                                                <a href="{{ route('laporan.kwitansi', $pembayaran->id) }}"
+                                                   class="btn btn-danger btn-sm"
+                                                   target="_blank">
+                                                    <i class="fas fa-file-pdf"></i> Kwitansi
+                                                </a>
+                                            </td>
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td>
-                                    <a href="{{ route('laporan.kwitansi', $pembayaran->id) }}"
-                                     class="btn btn-danger btn-sm"
-                                     target="_blank">
-                                     <i class="fas fa-file-pdf"></i> Kwitansi
-                                     </a>
-                                </td>
                                             <td colspan="7" class="text-center">
                                                 Belum ada pembayaran.
                                             </td>

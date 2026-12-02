@@ -40,4 +40,23 @@ class Anggota extends Model
     {
         return $this->hasMany(Pinjaman::class, 'anggota_id');
     }
+   public function getWaNumberAttribute(): ?string
+{
+    $no = preg_replace('/\D/', '', (string) $this->no_hp);
+
+    if ($no === '') {
+        return null;
+    }
+
+    if (str_starts_with($no, '0')) {
+        return '62' . substr($no, 1);
+    }
+
+    if (str_starts_with($no, '8')) {
+        return '62' . $no;
+    }
+
+    return $no;
+}
+
 }

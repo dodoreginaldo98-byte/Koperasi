@@ -33,7 +33,8 @@ Route::middleware(['auth'])->group(function () {
 });
 
 Route::middleware(['role:admin,pengurus'])->group(function () {
- Route::resource('anggota', AnggotaController::class);
+ Route::resource('anggota', AnggotaController::class)
+    ->parameters(['anggota' => 'anggota']);
  Route::resource('simpanan', SimpananController::class);
  Route::resource('pinjaman', PinjamanController::class);
  Route::resource('angsuran', AngsuranController::class);
@@ -45,7 +46,8 @@ Route::get('/', function () {
  return redirect()->route('anggota.index');
 });
 Route::middleware('auth')->group(function () {
- Route::resource('anggota', AnggotaController::class);
+Route::resource('anggota', AnggotaController::class)
+        ->parameters(['anggota' => 'anggota']);
 });
 
 Route::middleware(['auth'])->group(function () {

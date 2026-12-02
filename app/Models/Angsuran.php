@@ -58,4 +58,19 @@ class Angsuran extends Model
             (float) $this->total_dibayar
         );
     }
+
+    public function pesanPeringatan(): string
+{
+    $anggota = $this->pinjaman->anggota;
+    $sisa = $this->total_tagihan - $this->total_dibayar;
+    $terlambat = (int) $this->jatuh_tempo->copy()->startOfDay()->diffInDays(today());
+
+    return "Halo {$anggota->nama},\n\n"
+        . "Ini pengingat dari KOPERASIKU. Angsuran ke-{$this->angsuran_ke} "
+        . "yang jatuh tempo pada {$this->jatuh_tempo->format('d-m-Y')} "
+        . "belum dibayar (terlambat {$terlambat} hari).\n"
+        . 'Sisa tagihan: Rp ' . number_format($sisa, 0, ',', '.') . "\n\n"
+        . 'Mohon segera melakukan pembayaran. Terima kasih.';
+}
+
 }

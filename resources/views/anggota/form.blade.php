@@ -70,9 +70,10 @@
     <div class="col-md-6">
         <label class="form-label">Nomor HP</label>
         <input type="text" name="no_hp"
-            class="form-control @error('no_hp') is-invalid @enderror"
-            value="{{ old('no_hp', $anggota->no_hp ?? '') }}"
-            required>
+    class="form-control @error('no_hp') is-invalid @enderror"
+    value="{{ old('no_hp', $anggota->no_hp ?? '') }}"
+    placeholder="08123456789"
+    required>
         @error('no_hp')
             <div class="invalid-feedback">{{ $message }}</div>
         @enderror

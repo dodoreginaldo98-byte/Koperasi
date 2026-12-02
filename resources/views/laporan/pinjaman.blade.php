@@ -255,6 +255,20 @@
                                         Rp {{ number_format($item->sisa_tagihan, 0, ',', '.') }}
                                     </strong>
                                 </td>
+                            <td>
+    @php($wa = $item->pinjaman->anggota->wa_number)
+
+    @if ($wa)
+        <a href="https://wa.me/{{ $wa }}?text={{ rawurlencode($item->pesanPeringatan()) }}"
+           target="_blank" rel="noopener"
+           class="btn btn-sm btn-success">
+            <i class="fab fa-whatsapp"></i> Ingatkan
+        </a>
+    @else
+        <span class="text-muted">No. HP belum diisi</span>
+    @endif
+</td>
+
                             </tr>
                         @empty
                             <tr>

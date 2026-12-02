@@ -85,7 +85,7 @@ class AnggotaController extends Controller
             'tempat_lahir' => ['nullable', 'string', 'max:100'],
             'tanggal_lahir' => ['nullable', 'date', 'before_or_equal:today'],
             'alamat' => ['required', 'string'],
-            'no_hp' => ['required', 'string', 'max:20'],
+            'no_hp' => ['required', 'regex:/^(\+?62|0)8[0-9]{7,12}$/'],
             'email' => [
                 'nullable',
                 'email',
